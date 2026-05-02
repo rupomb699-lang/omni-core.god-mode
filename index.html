@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>OMNI CORE GOD MODE</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: #00ffcc;
+  font-family: monospace;
+  overflow: hidden;
+}
+
+#terminal {
+  padding: 20px;
+  height: 100vh;
+  overflow-y: auto;
+  white-space: pre;
+  text-shadow: 0 0 8px #00ffcc;
+}
+
+.red { color: red; text-shadow: 0 0 10px red; }
+.big { font-size: 24px; }
+
+.glitch {
+  animation: glitch 0.2s infinite;
+}
+
+@keyframes glitch {
+  0% { transform: translate(2px, -2px); }
+  25% { transform: translate(-2px, 2px); }
+  50% { transform: translate(2px, 2px); }
+  75% { transform: translate(-2px, -2px); }
+  100% { transform: translate(0,0); }
+}
+
+.popup {
+  position: fixed;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: black;
+  border: 2px solid red;
+  padding: 20px;
+  color: red;
+  font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="terminal"></div>
+
+<script>
+const t = document.getElementById("terminal");
+
+// SPEAK FUNCTION
+function speak(text) {
+  let msg = new SpeechSynthesisUtterance(text);
+  msg.rate = 0.9;
+  speechSynthesis.speak(msg);
+}
+
+function log(txt, cls="") {
+  t.innerHTML += `<span class="${cls}">${txt}</span>\n`;
+  t.scrollTop = t.scrollHeight;
+}
+
+// CHAOS TEXT
+function chaos(duration=20000) {
+  let start = Date.now();
+  let int = setInterval(() => {
+    let rand = Math.random().toString(36).substring(2, 10);
+    log("> " + rand);
+    if (Date.now() - start > duration) clearInterval(int);
+  }, 25);
+}
+
+// COUNTDOWN
+function countdown(sec, callback) {
+  let c = sec;
+  let int = setInterval(() => {
+    log("> SYSTEM LOCK IN: " + c + "s", "red");
+    c--;
+    if (c < 0) {
+      clearInterval(int);
+      callback();
+    }
+  }, 1000);
+}
+
+// POPUP
+function popup(msg) {
+  let div = document.createElement("div");
+  div.className = "popup";
+  div.innerText = msg;
+  document.body.appendChild(div);
+
+  setTimeout(() => div.remove(), 3000);
+}
+
+// PHASES
+
+function start() {
+  log("> Booting OMNI CORE...");
+  setTimeout(phase2, 2000);
+}
+
+function phase2() {
+  log("> Detecting device...");
+  log("> USER FOUND: SPORSHYO", "red");
+  speak("Hello Sporshyo");
+
+  setTimeout(phase3, 4000);
+}
+
+function phase3() {
+  log("> AI CORE ACTIVATED");
+  speak("You are now under system observation");
+
+  chaos(20000);
+
+  setTimeout(phase4, 22000);
+}
+
+function phase4() {
+  document.body.classList.add("glitch");
+
+  log("> WARNING: SYSTEM BREACH", "red");
+  popup("⚠ ACCESSING FILES ⚠");
+
+  speak("Do not try to exit");
+
+  setTimeout(phase5, 5000);
+}
+
+function phase5() {
+  countdown(15, phase6);
+}
+
+function phase6() {
+  log("> FULL CONTROL ENABLED", "red");
+  speak("System control achieved");
+
+  chaos(20000);
+
+  setTimeout(reveal, 22000);
+}
+
+function reveal() {
+  document.body.classList.remove("glitch");
+
+  log("\n");
+  log("😆 GOT YOU SPORSHYO!", "big");
+  log("This is just a prank 😂");
+  log("No hacking happened!");
+  log("You survived OMNI CORE 😈");
+  log("\nMade by Rupom 💻");
+
+  speak("Relax. This was just a prank.");
+}
+
+start();
+
+</script>
+
+</body>
+</html>
